@@ -6,8 +6,7 @@ Current build: 1.0.0-rc.8
    verified fallback package if a manual recovery is actually needed.
 2. Use images/01-icon-400.png as the project avatar.
 3. Paste text/SUMMARY.txt and text/DESCRIPTION.md into the project fields.
-4. Add images/02-banner.png, images/03-features.png and images/05-saddle-stitch.png to the gallery.
-   Captions and illustration disclosures are in text/IMAGE-CAPTIONS.txt.
+4. For the six gallery images, follow the order, titles and captions in text/IMAGE-CAPTIONS.txt.
 5. Follow text/PROJECT-SETUP.txt for compatibility, categories and license.
 
 review/RELEASE-READINESS.md explains what remains before 1.0 stable.
@@ -16,7 +15,7 @@ review/VALIDATION.txt records the offline verification result.
 MANIFEST-SHA256.csv lists the package files and verification hashes.
 
 The package includes original static artwork and no GIFs.
-No game launch, gameplay capture, project publication or upload was performed.
+The gallery contains two illustrations followed by four in-game screenshots.
 Existing character settings are retained.
 Install only the BagBuffs folder. Retired import entries can be removed; see UPGRADING.md.
 text/UPGRADING.md explains the standalone update and preserved current settings/keys.

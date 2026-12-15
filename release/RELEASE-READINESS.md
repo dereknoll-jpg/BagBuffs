@@ -41,4 +41,4 @@ Avoid expanding 1.0 into automatic recommendations or one-click buff chains. The
 
 ## Media accuracy
 
-The icon is original project branding. Banner and feature sheet were created with the built-in image generator and visibly identify themselves as illustrations rather than game screenshots. There are no gameplay captures or GIFs. This follows [CurseForge's artwork/disclosure guidance](https://support.curseforge.com/support/solutions/articles/9000197279-moderation-policies).
+The icon is original project branding. Banner and feature sheet were created with the built-in image generator and visibly identify themselves as illustrations rather than game screenshots. The next four gallery images are screenshots supplied by Derek, in the same order as the public gallery. This follows [CurseForge's artwork/disclosure guidance](https://support.curseforge.com/support/solutions/articles/9000197279-moderation-policies).

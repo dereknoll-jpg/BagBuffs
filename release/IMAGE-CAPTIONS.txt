@@ -1,17 +1,23 @@
-01-icon-400.png
-BagBuffs - original pouch project icon.
-
 02-banner.png
-BagBuffs - Auto Consumable Bar. Pick it up. See it. Use it.
-AI-assisted promotional illustration; not an in-game screenshot.
+Your next scroll appears automatically
+Promotional illustration of BagBuffs with the optional Saddle Stitch pouch.
 
 03-features.png
-Automatically find new supplies, close gaps, drag or hide items, and bind item keys.
-AI-assisted feature illustration; diagrams are illustrative, not in-game screenshots.
-Supported behavior is described in the listing and included README.
-
-04-icon-1024.jpg
-BagBuffs - large original pouch branding artwork.
+From your bags to your bar
+Feature illustration showing automatic item discovery, sorting and favorite item keys.
 
 05-saddle-stitch.png
-Saddle Stitch leatherwork in six fitted layouts. Design preview using the addon textures.
+Saddle Stitch consumable bar
+Potions, food and weapon stones together in the Saddle Stitch pouch.
+
+06-pouch-shortcuts.png
+Pouch shortcuts
+Hover over the pouch to see shortcuts for sorting, moving and hiding items.
+
+07-layout-and-appearance.png
+Layout and appearance
+Choose your grid shape, pouch style and the supplies you want to see.
+
+08-items-and-keybindings.png
+Items and keybindings
+Give an item a key, mark it as a favorite or bring a hidden item back.

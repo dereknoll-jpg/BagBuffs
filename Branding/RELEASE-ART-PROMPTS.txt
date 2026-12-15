@@ -28,3 +28,6 @@ No SatchelSense or PocketBuffs words in the image.
 
 Final files are Branding/BagBuffs-banner.png and Branding/BagBuffs-features.png.
 Export-Release-Images.ps1 creates gallery PNGs under 2 MB. Export-Assets.ps1 exports the name-free icon to game-ready TGA and 400px project avatar.
+
+December 15, 2026 — Current gallery
+The two illustrations were regenerated using the earlier gallery art and the in-game Saddle Stitch screenshot as references. The banner shows a leatherworker’s bench and the fitted pouch. The feature illustration shows automatic discovery, sorting and item keys. Branding/Screenshots contains the four original player-supplied captures. release/IMAGE-CAPTIONS.txt records the published titles and descriptions.

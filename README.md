@@ -2,11 +2,26 @@
 
 ![BagBuffs — automatically finds the supplies you pick up](Branding/BagBuffs-banner-web.png)
 
-**Good things. Already in your bags.**
+## Put your bag buffs within reach
 
-A standalone WoW Forever addon that gathers self-use consumables and item enhancements into a compact, clickable grid.
+Ever find a scroll in your bags ten levels after it would have helped? BagBuffs puts the scrolls, potions, buff food, bandages, and weapon oils you carry on a small bar. Pick up something new and it appears automatically with a brief glow. Click it when you need it.
 
-One standalone addon, with per-character BagBuffs settings and item keys. [GitHub project](https://github.com/dereknoll-jpg/BagBuffs).
+The bar sorts itself and shows how many of each item you have. Keep it simple with just the icons, or give it the stitched leather pouch shown in the gallery. Click the pouch or type /bb to change the layout, hide items, or give your favorite potion a key.
+
+<details>
+<summary>Gallery</summary>
+
+![From your bags to your bar](Branding/BagBuffs-features-web.png)
+
+![Saddle Stitch consumable bar](Branding/Screenshots/Saddle-Stitch.png)
+
+![Pouch shortcuts](Branding/Screenshots/Pouch-shortcuts.png)
+
+![Layout and appearance](Branding/Screenshots/Layout-and-appearance.png)
+
+![Items and keybindings](Branding/Screenshots/Items-and-keybindings.png)
+
+</details>
 
 ## Features
 
@@ -100,7 +115,7 @@ A key binds the **item**, not the grid position. It still uses that item after r
 - `Branding/BagBuffs-master.png`: Original generated master.
 - `BagBuffs/Media/AddonIcon.tga`: 64×64 in-game addon/launcher icon.
 - `BagBuffs/Media/PouchArt.tga`: 256×256 settings artwork.
-- `release/DESCRIPTION.md`: Listing draft.
+- `release/DESCRIPTION.md`: Current CurseForge description.
 - `release/LIVE-CHECKS.md`: Short in-client verification pass.
 
 ## Development

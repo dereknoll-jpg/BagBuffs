@@ -1,6 +1,7 @@
+param([switch]$ReuseAddonArchive)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
-& (Join-Path $PSScriptRoot 'Build.ps1')
+if (-not $ReuseAddonArchive) { & (Join-Path $PSScriptRoot 'Build.ps1') }
 $manifest=Get-Content -LiteralPath (Join-Path $projectRoot 'BagBuffs\BagBuffs.toc') -Raw
 $version=[regex]::Match($manifest,'(?m)^## Version: ([\w.\-]+)').Groups[1].Value
 if (-not $version) { throw 'Addon version is missing.' }
@@ -18,7 +19,10 @@ foreach ($mapping in @(
     @('BagBuffs-banner-web.png','02-banner.png'),
     @('BagBuffs-features-web.png','03-features.png'),
     @('BagBuffs-1024.jpg','04-icon-1024.jpg'),
-    @('BagTrim-fitted-layouts.png','05-saddle-stitch.png')
+    @('Screenshots/Saddle-Stitch.png','05-saddle-stitch.png'),
+    @('Screenshots/Pouch-shortcuts.png','06-pouch-shortcuts.png'),
+    @('Screenshots/Layout-and-appearance.png','07-layout-and-appearance.png'),
+    @('Screenshots/Items-and-keybindings.png','08-items-and-keybindings.png')
 )) {
     Copy-Item -LiteralPath (Join-Path $projectRoot ('Branding\'+$mapping[0])) -Destination (Join-Path $kitRoot ('images\'+$mapping[1])) -Force
 }
@@ -82,7 +86,7 @@ PASS automatic gap removal, manual layout recovery, compaction, pouch shortcuts,
 PASS standalone startup, existing BagBuffs profile preservation and internal native slot-key aliases.
 PASS Minimal default, 64 fitted Saddle Stitch skins, partial-page geometry, compact settings, hidden-item restoration, category filters and direct binding.
 PASS $verified addon archive files verified by SHA-256 against the source.
-PASS original 400x400 PNG project avatar and static gallery files below 2 MB each.
+PASS original 400x400 PNG project avatar, two promotional illustrations and four game screenshots below 2 MB each.
 PASS summary length and no GIFs in the release kit.
 
 The native combat driver is modeled offline, not observed in a running client.

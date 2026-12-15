@@ -24,9 +24,14 @@ images/01-icon-400.png (400 x 400 PNG)
 GALLERY
 images/02-banner.png
 images/03-features.png
-Both are promotional illustrations, not gameplay screenshots, and are labeled.
-images/04-icon-1024.jpg is a larger optional branding image.
-images/05-saddle-stitch.png previews six fitted Saddle Stitch layouts.
+images/05-saddle-stitch.png
+images/06-pouch-shortcuts.png
+images/07-layout-and-appearance.png
+images/08-items-and-keybindings.png
+
+Use these six images in order. Titles and captions are in text/IMAGE-CAPTIONS.txt.
+The first two are illustrations. The last four are in-game screenshots.
+images/04-icon-1024.jpg is an optional branding asset outside the gallery.
 
 DESCRIPTION
 Use text/DESCRIPTION.md in Markdown mode, or DESCRIPTION.txt for plain text.
@@ -49,5 +54,3 @@ retired import entries when updating an older installation.
 CHECKED GUIDANCE (November 22, 2026)
 https://support.curseforge.com/support/solutions/articles/9000199552-project-submission-guide-and-tips
 https://support.curseforge.com/support/solutions/articles/9000197279-moderation-policies
-
-No game launch, screenshot capture, GIF, CurseForge upload or publication was performed.
