@@ -13,5 +13,5 @@ Supported behavior is described in the listing and included README.
 04-icon-1024.jpg
 BagBuffs - large original pouch branding artwork.
 
-The in-game interface uses the game's item art and quiet charcoal/gold controls.
-The gallery images are branding/feature artwork and do not claim to be captured UI.
+05-saddle-stitch.png
+Saddle Stitch leatherwork in six fitted layouts. Design preview using the addon textures.

@@ -9,7 +9,12 @@ end
 
 function P:Backdrop(frame)
     frame:SetBackdrop({bgFile="Interface\\Buttons\\WHITE8X8",edgeFile="Interface\\Buttons\\WHITE8X8",edgeSize=1})
-    frame:SetBackdropColor(.030,.039,.052,.98); frame:SetBackdropBorderColor(.52,.43,.27,.45)
+    frame:SetBackdropColor(.105,.071,.051,.98); frame:SetBackdropBorderColor(.52,.43,.27,.45)
+end
+
+function P:LeatherPanel(frame,skin)
+    frame:SetBackdrop({bgFile=self.media..skin,tile=false})
+    frame:SetBackdropColor(.78,.73,.68,1)
 end
 
 function P:QuietButton(parent,value,width,callback)
@@ -30,7 +35,7 @@ end
 function P:SelectButton(button,selected)
     button.selected=not not selected
     button.selectedBar:SetAlpha(selected and 1 or 0)
-    button:SetBackdropColor(selected and .16 or .030,selected and .12 or .039,selected and .065 or .052,.98)
+    button:SetBackdropColor(selected and .25 or .105,selected and .15 or .071,selected and .075 or .051,.98)
     button:SetBackdropBorderColor(.85,.68,.36,selected and .9 or .35)
     button.label:SetTextColor(selected and 1 or .87,selected and .84 or .85,selected and .55 or .80)
 end

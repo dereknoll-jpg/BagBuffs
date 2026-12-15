@@ -9,7 +9,7 @@ function P:ToggleItemMenu(item,button)
     if not menu then
         menu=CreateFrame("Frame","BagBuffsItemMenu",UIParent,"BackdropTemplate"); self.itemMenu=menu
         menu:SetSize(224,202); menu:SetFrameStrata("DIALOG"); menu:SetClampedToScreen(true)
-        menu:EnableMouse(true); self:Backdrop(menu); table.insert(UISpecialFrames,"BagBuffsItemMenu")
+        menu:EnableMouse(true); self:LeatherPanel(menu,"BagSkin5x5"); table.insert(UISpecialFrames,"BagBuffsItemMenu")
         menu.title=self:Label(menu,"",12,.94,.78,.47)
         menu.title:SetPoint("TOPLEFT",12,-12); menu.title:SetSize(200,28); menu.title:SetJustifyH("LEFT")
         menu.commands={}

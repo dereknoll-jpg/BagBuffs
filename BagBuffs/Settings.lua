@@ -1,5 +1,146 @@
 local _, P = ...
 
+local function section(page,text,y)
+    local label=P:Label(page,text,15,.98,.82,.59)
+    label:SetPoint("TOPLEFT",0,-y)
+end
+
+local function check(page,text,x,y,width,callback)
+    local button=CreateFrame("CheckButton",nil,page,"UICheckButtonTemplate")
+    button:SetSize(22,22); button:SetPoint("TOPLEFT",x,-y)
+    button:SetHitRectInsets(0,22-width,0,0)
+    P:Label(button,text,12):SetPoint("LEFT",button,"RIGHT",2,0)
+    button:SetScript("OnClick",callback)
+    return button
+end
+
+local function layoutControls(page)
+    section(page,"Grid layout",0)
+    P.layoutPresets={}
+    for i,preset in ipairs({{3,3},{1,8},{8,1},{4,2}}) do
+        local b=P:QuietButton(page,preset[1].." x "..preset[2],65,function()
+            if not P:CanChange() then return end
+            P.db.columns=preset[1]; P.db.rows=preset[2]; P.page=1; P:Refresh()
+        end)
+        b:SetPoint("TOPLEFT",(i-1)*70,-24)
+        P.layoutPresets[i]={button=b,columns=preset[1],rows=preset[2]}
+    end
+    P.lockButton=P:QuietButton(page,"",100,function() P:ToggleMoveLock() end)
+    P.lockButton:SetPoint("TOPRIGHT",0,-24)
+    P.gridValues={}
+    for i,spec in ipairs({{"columns","Columns",1,8,1},{"rows","Rows",1,8,1},{"size","Icon size",20,56,2},{"gap","Spacing",0,16,1}}) do
+        local key=spec[1]
+        local x=(i-1)*131
+        P:Label(page,spec[2],12):SetPoint("TOPLEFT",x,-60)
+        local value=P:Label(page,"",13,1,.89,.7); value:SetPoint("TOPLEFT",x+24,-82)
+        value:SetWidth(42); P.gridValues[key]=value
+        for j,delta in ipairs({-spec[5],spec[5]}) do
+            local button=P:QuietButton(page,delta<0 and "-" or "+",23,function()
+                if not P:CanChange() then return end
+                P.db[key]=math.max(spec[3],math.min(spec[4],P.db[key]+delta)); P:Refresh()
+            end)
+            button:SetPoint("TOPLEFT",x+(j-1)*67,-77)
+        end
+    end
+    section(page,"Appearance",119)
+    P.appearanceButtons={}
+    for i,spec in ipairs({{"minimal","Minimal"},{"trim","Saddle Stitch"}}) do
+        local b=P:QuietButton(page,spec[2],100,function() P:SetAppearance(spec[1]) end)
+        b:SetPoint("TOPLEFT",(i-1)*105,-143); P.appearanceButtons[spec[1]]=b
+        b.hint=spec[1]=="trim" and "Fit a stitched leather pouch around the visible items." or "Show only the item icons."
+    end
+    P.logoCheck=check(page,"Pouch icon",226,144,122,function(c)
+        if P:CanChange() then P.db.logo=not P.db.logo; P:Refresh() else c:SetChecked(P.db.logo) end
+    end)
+    P.highlightCheck=check(page,"Highlight new items",356,144,156,function() P:ToggleNewHighlights() end)
+    section(page,"Visible categories",194)
+    P.categoryChecks={}
+    for i,key in ipairs(P.categories) do
+        P.categoryChecks[key]=check(page,P.categoryNames[key],((i-1)%3)*172,219+math.floor((i-1)/3)*26,165,function(c)
+            if P:CanChange() then P.db.enabled[key]=not P.db.enabled[key]; P:Refresh() else c:SetChecked(P.db.enabled[key]) end
+        end)
+    end
+    P:Label(page,"Add a missing item with /bagbuffs include ITEMID",11,.76,.69,.58):SetPoint("BOTTOMLEFT",0,0)
+end
+
+local function createItemRow(page,i)
+    local row={}
+    row.frame=CreateFrame("Frame",nil,page); row.frame:SetSize(514,27)
+    row.frame:SetPoint("TOPLEFT",0,-72-(i-1)*28)
+    local wash=row.frame:CreateTexture(nil,"BACKGROUND")
+    wash:SetAllPoints(); wash:SetTexture("Interface\\Buttons\\WHITE8X8")
+    wash:SetVertexColor(.07,.04,.025,i%2==1 and .62 or .32)
+    row.icon=CreateFrame("Button",nil,row.frame); row.icon:SetSize(24,24); row.icon:SetPoint("LEFT",1,0)
+    row.icon:RegisterForDrag("LeftButton")
+    row.art=row.icon:CreateTexture(nil,"ARTWORK"); row.art:SetAllPoints(); row.art:SetTexCoord(.08,.92,.08,.92)
+    row.icon:SetScript("OnDragStart",function()
+        if row.item and row.visible and P:CanChange() then P.dragItemID=row.item.id; row.art:SetAlpha(.4) end
+    end)
+    row.icon:SetScript("OnDragStop",function() P:EndItemDrag() end)
+    row.icon:SetScript("OnEnter",function(b)
+        if not row.item then return end
+        GameTooltip:SetOwner(b,"ANCHOR_TOP"); GameTooltip:SetText(row.item.name)
+        GameTooltip:AddLine(P.categoryNames[row.item.category],.9,.8,.6)
+        if row.visible then GameTooltip:AddLine("Drag to another row to reorder.",.8,.8,.8) end
+        GameTooltip:Show()
+    end)
+    row.icon:SetScript("OnLeave",function() GameTooltip:Hide() end)
+    row.label=P:Label(row.frame,"",12); row.label:SetPoint("LEFT",30,0)
+    row.label:SetWidth(159); row.label:SetJustifyH("LEFT"); row.label:SetWordWrap(false)
+    row.count=P:Label(row.frame,"",11,.89,.77,.59); row.count:SetWidth(37)
+    row.count:SetPoint("LEFT",191,0); row.count:SetJustifyH("RIGHT")
+    row.up=P:QuietButton(row.frame,"<",22,function() if row.item then P:MoveItem(row.item.id,-1) end end)
+    row.up:SetPoint("LEFT",234,0); row.up.hint="Move earlier"
+    row.down=P:QuietButton(row.frame,">",22,function() if row.item then P:MoveItem(row.item.id,1) end end)
+    row.down:SetPoint("LEFT",258,0); row.down.hint="Move later"
+    row.bind=P:QuietButton(row.frame,"Bind key",88,function() P:StartBinding(row.item) end)
+    row.bind:SetPoint("LEFT",285,0); row.bind.label:SetWidth(82); row.bind.label:SetWordWrap(false)
+    row.favorite=P:QuietButton(row.frame,"Favorite",69,function() if row.item then P:ToggleFavorite(row.item.id) end end)
+    row.favorite:SetPoint("LEFT",378,0); row.favorite.hint="Favorites come first when Auto is on."
+    row.ignore=P:QuietButton(row.frame,"",62,function()
+        if not row.item or not P:CanChange() then return end
+        local id=row.item.id
+        if not P.db.ignored[id] and not P.db.enabled[row.item.category] then
+            P:SelectSettingsTab("layout")
+        else
+            P.db.ignored[id]=not P.db.ignored[id]; P:Refresh()
+        end
+    end)
+    row.ignore:SetPoint("LEFT",452,0)
+    return row
+end
+
+local function itemControls(page)
+    P.modeButtons={}
+    for i,spec in ipairs({{"auto","Auto",true},{"manual","Manual",false}}) do
+        local b=P:QuietButton(page,spec[2],70,function() P:SetAutoSort(spec[3]) end)
+        b:SetPoint("TOPLEFT",(i-1)*74,0); P.modeButtons[spec[1]]=b
+        b.hint=spec[3] and "Sort incoming items and fill empty slots." or "Keep saved positions. Dragging an item selects Manual."
+    end
+    P.sortButtons={}
+    for i,spec in ipairs({{"type","By type"},{"name","A - Z"}}) do
+        local b=P:QuietButton(page,spec[2],70,function() P:SortNow(spec[1]) end)
+        b:SetPoint("TOPLEFT",173+(i-1)*74,0); P.sortButtons[spec[1]]=b
+        b.hint="Sort now. In Auto, use this order as your bags change."
+    end
+    local compact=P:QuietButton(page,"Close gaps",96,function() P:CompactLayout() end)
+    compact:SetPoint("TOPRIGHT"); compact.hint="Remove empty slots and keep the current order."
+    P.hiddenFilter=P:QuietButton(page,"Hidden only",98,function()
+        P.hiddenOnly=not P.hiddenOnly; P.listPage=1; P:SyncSettings()
+    end)
+    P.hiddenFilter:SetPoint("TOPRIGHT",0,-36)
+    P.hiddenFilter.hint="Show items hidden individually or by a category filter."
+    P:Label(page,"Items in your bags",15,.98,.82,.59):SetPoint("TOPLEFT",0,-40)
+    P.itemRows={}; P.listPage=1; P.rowsPerPage=8
+    for i=1,P.rowsPerPage do P.itemRows[i]=createItemRow(page,i) end
+    P.previousPage=P:QuietButton(page,"<",27,function() P.listPage=P.listPage-1; P:SyncSettings() end)
+    P.previousPage:SetPoint("BOTTOMRIGHT",-31,0)
+    P.nextPage=P:QuietButton(page,">",27,function() P.listPage=P.listPage+1; P:SyncSettings() end)
+    P.nextPage:SetPoint("BOTTOMRIGHT")
+    P.listStatus=P:Label(page,"",12,.88,.79,.66); P.listStatus:SetPoint("BOTTOMLEFT",0,6)
+    P.emptyList=P:Label(page,"",13); P.emptyList:SetPoint("TOPLEFT",0,-89)
+end
+
 function P:SelectSettingsTab(key)
     self.settingsTab=key
     self.layoutPage:SetShown(key=="layout"); self.itemsPage:SetShown(key=="items")
@@ -9,128 +150,29 @@ end
 function P:ToggleSettings()
     if self.settings then
         self.settings:SetShown(not self.settings:IsShown())
-        if self.settings:IsShown() then self:SyncSettings() else self:CancelBinding() end
+        if self.settings:IsShown() then self:SyncSettings() end
         return
     end
     local panel=CreateFrame("Frame","BagBuffsSettings",UIParent,"BackdropTemplate")
-    self.settings=panel; panel:SetSize(690,650); panel:SetPoint("CENTER"); panel:SetFrameStrata("DIALOG")
-    panel:SetClampedToScreen(true); self:Backdrop(panel); panel:EnableMouse(true)
+    self.settings=panel; panel:SetSize(554,432); panel:SetPoint("CENTER"); panel:SetFrameStrata("DIALOG")
+    panel:SetClampedToScreen(true); self:LeatherPanel(panel,"SettingsLeather"); panel:EnableMouse(true)
     panel:SetMovable(true); panel:RegisterForDrag("LeftButton")
     panel:SetScript("OnDragStart",function(f) f:StartMoving() end)
     panel:SetScript("OnDragStop",function(f) f:StopMovingOrSizing() end)
     panel:SetScript("OnHide",function(f) f:StopMovingOrSizing(); self:CancelBinding(); self.dragItemID=nil; self:CancelGridDrag(); self:SyncGridEditing() end)
     table.insert(UISpecialFrames,"BagBuffsSettings")
-    local art=panel:CreateTexture(nil,"ARTWORK"); art:SetSize(70,70); art:SetPoint("TOPLEFT",18,-18); art:SetTexture(self.media.."PouchArt")
-    self:Label(panel,"BAGBUFFS",24,.96,.83,.60):SetPoint("TOPLEFT",103,-26)
-    self:Label(panel,"GOOD THINGS. ALREADY IN YOUR BAGS.",10,.55,.60,.63):SetPoint("TOPLEFT",104,-56)
-    self:Label(panel,"Drag the header or background to move this window.",10,.55,.60,.63):SetPoint("TOPLEFT",104,-78)
-    self:QuietButton(panel,"x",24,function() panel:Hide() end):SetPoint("TOPRIGHT",-15,-15)
-    local line=panel:CreateTexture(nil,"ARTWORK"); line:SetTexture(self.media.."Rail"); line:SetVertexColor(.84,.67,.36,.4)
-    line:SetSize(650,1); line:SetPoint("TOPLEFT",20,-99)
-    self.layoutTab=self:QuietButton(panel,"Layout",110,function() self:SelectSettingsTab("layout") end); self.layoutTab:SetPoint("TOPLEFT",22,-113)
-    self.itemsTab=self:QuietButton(panel,"Items & Keys",140,function() self:SelectSettingsTab("items") end); self.itemsTab:SetPoint("TOPLEFT",140,-113)
-    local layout=CreateFrame("Frame",nil,panel); self.layoutPage=layout
-    local items=CreateFrame("Frame",nil,panel); self.itemsPage=items
-    for _,page in ipairs({layout,items}) do page:SetSize(690,475); page:SetPoint("TOPLEFT",0,-153) end
-    self:Label(layout,"Grid layout",18):SetPoint("TOPLEFT",22,0)
-    self.layoutPresets={}
-    for i,preset in ipairs({{3,3,"3 x 3"},{1,8,"1 x 8"},{8,1,"8 x 1"},{4,2,"4 x 2"}}) do
-        local b=self:QuietButton(layout,preset[3],74,function()
-            if self:CanChange() then self.db.columns=preset[1]; self.db.rows=preset[2]; self.page=1; self:Refresh() end
-        end); b:SetPoint("TOPLEFT",22+(i-1)*82,-30)
-        self.layoutPresets[i]={button=b,columns=preset[1],rows=preset[2]}
-    end
-    self.layoutLabel=self:Label(layout,"",11,.6,.65,.68); self.layoutLabel:SetPoint("TOPLEFT",22,-66)
-    for i,spec in ipairs({{"columns","Columns",1,8,1},{"rows","Rows",1,8,1},{"size","Icon size",20,56,2},{"gap","Spacing",0,16,1}}) do
-        local x=22+(i-1)*160
-        self:Label(layout,spec[2],11):SetPoint("TOPLEFT",x,-98)
-        for j,delta in ipairs({-spec[5],spec[5]}) do
-            self:QuietButton(layout,delta<0 and "-" or "+",30,function()
-                if self:CanChange() then self.db[spec[1]]=math.max(spec[3],math.min(spec[4],self.db[spec[1]]+delta)); self:Refresh() end
-            end):SetPoint("TOPLEFT",x+(j-1)*36,-118)
-        end
-    end
-    self.lockButton=self:QuietButton(layout,"",130,function()
-        if self:CanChange() then self.db.locked=not self.db.locked; self:Refresh() end
-    end); self.lockButton:SetPoint("TOPLEFT",510,-30)
-    self.logoButton=self:QuietButton(layout,"",130,function()
-        if self:CanChange() then self.db.logo=not self.db.logo; self:Refresh() end
-    end); self.logoButton:SetPoint("TOPLEFT",270,-184)
-    self.highlightCheck=CreateFrame("CheckButton",nil,layout,"UICheckButtonTemplate")
-    self.highlightCheck:SetSize(22,22); self.highlightCheck:SetPoint("TOPLEFT",416,-185)
-    self:Label(self.highlightCheck,"Highlight new items",11):SetPoint("LEFT",self.highlightCheck,"RIGHT",2,0)
-    self.highlightCheck:SetScript("OnClick",function() self:ToggleNewHighlights() end)
-    self:Label(layout,"Appearance",15):SetPoint("TOPLEFT",22,-158)
-    self.appearanceButtons={}
-    for i,spec in ipairs({{"minimal","Minimal"},{"trim","Bag Trim"}}) do
-        local b=self:QuietButton(layout,spec[2],110,function() self:SetAppearance(spec[1]) end)
-        b:SetPoint("TOPLEFT",22+(i-1)*118,-184); self.appearanceButtons[spec[1]]=b
-        b.hint=spec[1]=="minimal" and "Default: icons only, with fully transparent empty slots." or "Soft leather edging with quiet stitching and an attached pouch menu tab. Transparent center; adapts to any grid."
-    end
-    self:Label(layout,"Minimal is the default. Bag Trim has a transparent center and follows visible items.",10,.6,.65,.68):SetPoint("TOPLEFT",22,-219)
-    self:Label(layout,"Visible categories",15):SetPoint("TOPLEFT",22,-273)
-    self.categoryChecks={}
-    for i,key in ipairs(self.categories) do
-        local c=CreateFrame("CheckButton",nil,layout,"UICheckButtonTemplate"); self.categoryChecks[key]=c
-        c:SetSize(22,22); c:SetPoint("TOPLEFT",20+((i-1)%3)*218,-300-math.floor((i-1)/3)*28)
-        self:Label(c,self.categoryNames[key],11):SetPoint("LEFT",c,"RIGHT",2,0)
-        c:SetScript("OnClick",function()
-            if self:CanChange() then self.db.enabled[key]=not self.db.enabled[key]; self:Refresh() else c:SetChecked(self.db.enabled[key]) end
-        end)
-    end
-    self:Label(layout,"Auto closes gaps. Dragging items switches to Manual and saves your layout.",12,.6,.65,.68):SetPoint("TOPLEFT",22,-433)
-    self:Label(layout,"Cooldown numbers appear automatically. Bandages follow Recently Bandaged.",11,.6,.65,.68):SetPoint("TOPLEFT",22,-455)
-
-    self:Label(items,"Order & item keys",18):SetPoint("TOPLEFT",22,0)
-    self:Label(items,"Drag item icons or use arrows to reorder. Click Bind key, then press a key.",11,.6,.65,.68):SetPoint("TOPLEFT",22,-28)
-    self.modeButtons={}
-    for i,spec in ipairs({{"auto","Auto",true},{"manual","Manual",false}}) do
-        local b=self:QuietButton(items,spec[2],100,function() self:SetAutoSort(spec[3]) end)
-        b:SetPoint("TOPLEFT",22+(i-1)*108,-52); self.modeButtons[spec[1]]=b
-    end
-    self.sortButtons={}
-    for i,spec in ipairs({{"type","By type"},{"name","A - Z"}}) do
-        local b=self:QuietButton(items,spec[2],90,function() self:SortNow(spec[1]) end)
-        b:SetPoint("TOPLEFT",254+(i-1)*98,-52); self.sortButtons[spec[1]]=b
-    end
-    local compact=self:QuietButton(items,"Compact only",120,function() self:CompactLayout() end); compact:SetPoint("TOPLEFT",450,-52)
-    compact.hint="Close empty gaps without changing the current item order. This is a one-time cleanup, not a sorting mode."
-    self.organizingStatus=self:Label(items,"",10,.6,.65,.68); self.organizingStatus:SetPoint("TOPLEFT",22,-86)
-    self.itemRows={}; self.listPage=1; self.rowsPerPage=9
-    for i=1,self.rowsPerPage do
-        local row={}; self.itemRows[i]=row
-        row.frame=CreateFrame("Frame",nil,items); row.frame:SetSize(646,28); row.frame:SetPoint("TOPLEFT",22,-108-(i-1)*31)
-        row.icon=CreateFrame("Button",nil,row.frame); row.icon:SetSize(24,24); row.icon:SetPoint("LEFT",0,0); row.icon:RegisterForDrag("LeftButton")
-        row.art=row.icon:CreateTexture(nil,"ARTWORK"); row.art:SetAllPoints(); row.art:SetTexCoord(.08,.92,.08,.92)
-        row.icon:SetScript("OnDragStart",function()
-            if row.item and self:CanChange() then self.dragItemID=row.item.id; row.art:SetAlpha(.4) end
-        end)
-        row.icon:SetScript("OnDragStop",function() self:EndItemDrag() end)
-        row.icon:SetScript("OnEnter",function(b)
-            if not row.item then return end
-            GameTooltip:SetOwner(b,"ANCHOR_TOP"); GameTooltip:SetText(row.item.name)
-            GameTooltip:AddLine("Drag to another row to change its grid position.",.8,.8,.8,true); GameTooltip:Show()
-        end)
-        row.icon:SetScript("OnLeave",function() GameTooltip:Hide() end)
-        row.label=self:Label(row.frame,"",11); row.label:SetPoint("LEFT",32,0); row.label:SetWidth(205); row.label:SetJustifyH("LEFT")
-        row.up=self:QuietButton(row.frame,"<",26,function() if row.item then self:MoveItem(row.item.id,-1) end end); row.up:SetPoint("LEFT",244,0)
-        row.down=self:QuietButton(row.frame,">",26,function() if row.item then self:MoveItem(row.item.id,1) end end); row.down:SetPoint("LEFT",274,0)
-        row.bind=self:QuietButton(row.frame,"Bind key",128,function() self:StartBinding(row.item) end); row.bind:SetPoint("LEFT",310,0)
-        row.favorite=self:QuietButton(row.frame,"Favorite",76,function()
-            if row.item then self:ToggleFavorite(row.item.id) end
-        end); row.favorite:SetPoint("LEFT",446,0)
-        row.favorite.hint="Favorites sort first in Auto mode. Manual mode keeps your saved positions."
-        row.ignore=self:QuietButton(row.frame,"Hide",76,function()
-            if row.item and self:CanChange() then local id=row.item.id; self.db.ignored[id]=not self.db.ignored[id]; self:Refresh() end
-        end); row.ignore:SetPoint("LEFT",530,0)
-    end
-    self:QuietButton(items,"<",28,function() self.listPage=math.max(1,self.listPage-1); self:SyncSettings() end):SetPoint("TOPLEFT",22,-399)
-    self:QuietButton(items,">",28,function()
-        self.listPage=math.min(math.max(1,math.ceil(#self:EditorItems()/self.rowsPerPage)),self.listPage+1); self:SyncSettings()
-    end):SetPoint("TOPLEFT",57,-399)
-    self.listStatus=self:Label(items,"",11,.6,.65,.68); self.listStatus:SetPoint("TOPLEFT",99,-406)
-    self:Label(items,"Keys follow their items. Compact only closes gaps without changing item order.",10,.6,.65,.68):SetPoint("TOPLEFT",22,-438)
-    self:Label(panel,"Missing something? /bagbuffs include ITEMID   |   /bagbuffs help",11,.6,.65,.68):SetPoint("BOTTOMLEFT",22,14)
+    local art=panel:CreateTexture(nil,"ARTWORK"); art:SetSize(34,34); art:SetPoint("TOPLEFT",20,-20); art:SetTexture(self.media.."AddonIcon")
+    self:Label(panel,"BagBuffs",23,.99,.85,.61):SetPoint("TOPLEFT",63,-24)
+    self.layoutTab=self:QuietButton(panel,"Layout",80,function() self:SelectSettingsTab("layout") end)
+    self.layoutTab:SetPoint("TOPLEFT",214,-24)
+    self.itemsTab=self:QuietButton(panel,"Items & Keys",106,function() self:SelectSettingsTab("items") end)
+    self.itemsTab:SetPoint("TOPLEFT",299,-24)
+    local close=self:QuietButton(panel,"x",25,function() panel:Hide() end); close:SetPoint("TOPRIGHT",-19,-24); close.hint="Close settings"
+    local line=panel:CreateTexture(nil,"ARTWORK"); line:SetTexture(self.media.."Rail"); line:SetVertexColor(.95,.72,.45,.7)
+    line:SetSize(514,1); line:SetPoint("TOPLEFT",20,-61)
+    self.layoutPage=CreateFrame("Frame",nil,panel); self.itemsPage=CreateFrame("Frame",nil,panel)
+    for _,page in ipairs({self.layoutPage,self.itemsPage}) do page:SetSize(514,338); page:SetPoint("TOPLEFT",20,-75) end
+    layoutControls(self.layoutPage); itemControls(self.itemsPage)
     self:SelectSettingsTab("layout")
 end
 
@@ -140,31 +182,45 @@ function P:SyncSettings()
     self:SelectButton(self.layoutTab,self.settingsTab=="layout"); self:SelectButton(self.itemsTab,self.settingsTab=="items")
     for _,preset in ipairs(self.layoutPresets) do self:SelectButton(preset.button,d.columns==preset.columns and d.rows==preset.rows) end
     for key,b in pairs(self.appearanceButtons) do self:SelectButton(b,d.appearance==key) end
-    self.layoutLabel:SetText(d.columns.." columns  /  "..d.rows.." rows  /  "..d.size.." px icons  /  "..d.gap.." px spacing")
+    for key,value in pairs(self.gridValues) do
+        value:SetText(d[key]..((key=="size" or key=="gap") and " px" or ""))
+    end
     self.lockButton.label:SetText(d.locked and "Unlock grid" or "Lock grid")
-    self.logoButton.label:SetText(d.logo and "Hide pouch icon" or "Show pouch icon")
+    self.logoCheck:SetChecked(d.logo); self.highlightCheck:SetChecked(d.highlightNew)
     for key,c in pairs(self.categoryChecks) do c:SetChecked(d.enabled[key]) end
-    self.highlightCheck:SetChecked(d.highlightNew)
-    for key,b in pairs(self.modeButtons) do self:SelectButton(b,(key=="auto")==d.autoSort); b.hint=key=="auto" and "Automatically sort as bags change and close gaps. Favorites come first." or "Keep exact saved slots. Dragging items selects Manual automatically." end
-    for key,b in pairs(self.sortButtons) do self:SelectButton(b,d.autoSort and d.autoSortBy==key); b.hint="Sort now. In Auto this also chooses the ongoing sort style; in Manual it is a one-time sort." end
-    self.organizingStatus:SetText(d.autoSort and "Auto: sorts items and closes gaps as your bags change." or "Manual: keeps saved slots. Use a sort button or Compact only whenever you want.")
+    for key,b in pairs(self.modeButtons) do self:SelectButton(b,(key=="auto")==d.autoSort) end
+    for key,b in pairs(self.sortButtons) do self:SelectButton(b,d.autoSort and d.autoSortBy==key) end
+    self:SelectButton(self.hiddenFilter,self.hiddenOnly)
     local items=self:EditorItems()
+    if self.hiddenOnly then
+        local hidden={}
+        for _,item in ipairs(items) do
+            if d.ignored[item.id] or not d.enabled[item.category] then hidden[#hidden+1]=item end
+        end
+        items=hidden
+    end
     local pages=math.max(1,math.ceil(#items/self.rowsPerPage))
-    self.listPage=math.min(self.listPage or 1,pages)
+    self.listPage=math.max(1,math.min(self.listPage,pages))
+    self.nextPage:SetShown(self.listPage<pages); self.previousPage:SetShown(self.listPage>1)
+    self.emptyList:SetText(self.hiddenOnly and "No hidden items in your bags." or "Discovered items will appear here as you loot them.")
+    self.emptyList:SetShown(#items==0)
     for i,row in ipairs(self.itemRows) do
-        local index=(self.listPage-1)*self.rowsPerPage+i
-        row.item=items[index]; local item=row.item
-        row.frame:SetShown(item~=nil)
+        local item=items[(self.listPage-1)*self.rowsPerPage+i]
+        row.item=item; row.frame:SetShown(item~=nil)
         if item then
-            local visible=not d.ignored[item.id] and d.enabled[item.category]
-            row.label:SetText((visible and ((self:SlotForItem(item.id) or index)..". ") or "[Hidden] ")..item.name.."  x"..item.count)
+            local categoryOff=not d.enabled[item.category]
+            row.visible=not d.ignored[item.id] and not categoryOff
+            row.label:SetText(item.name); row.count:SetText("x"..item.count)
+            row.label:SetTextColor(row.visible and .98 or .77,row.visible and .92 or .71,row.visible and .81 or .64)
             row.art:SetTexture(item.icon); row.art:SetAlpha(self.dragItemID==item.id and .4 or 1)
-            row.up:SetShown(visible); row.down:SetShown(visible)
-            row.bind.label:SetText(self:BindingLabel(item.id))
-            row.favorite.label:SetText(d.favorites[item.id] and "Favorited" or "Favorite")
-            row.ignore.label:SetText(d.ignored[item.id] and "Restore" or "Hide")
+            row.up:SetShown(row.visible); row.down:SetShown(row.visible)
+            row.bind.label:SetText(self:BindingLabel(item.id)); row.bind.hint=self:BindingLabel(item.id).." • Click to set a key for "..item.name
+            self:SelectButton(row.favorite,d.favorites[item.id])
+            row.ignore.label:SetText(d.ignored[item.id] and "Restore" or categoryOff and "Category" or "Hide")
+            row.ignore.hint=categoryOff and ("Enable "..self.categoryNames[item.category].." in Layout to show this item.") or nil
         end
     end
-    self.listStatus:SetText(#items.." item types  /  "..self.listPage.." of "..pages)
+    local count=#items..(#items==1 and " item" or " items")
+    self.listStatus:SetText(count..(pages>1 and ("   /   Page "..self.listPage.." of "..pages) or ""))
     self:SyncGridEditing()
 end

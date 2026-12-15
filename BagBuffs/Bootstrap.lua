@@ -12,10 +12,6 @@ events:RegisterEvent("ADDON_LOADED")
 events:SetScript("OnEvent",function(_,event,arg)
     if event=="ADDON_LOADED" then
         if arg~=P.name then return end
-        if not BagBuffsLegacyReady or not BagBuffsSatchelReady then
-            P:Message("Upgrade incomplete: install all three folders from the BagBuffs ZIP, keep both Settings Import components enabled, then restart WoW.")
-            return
-        end
         P:InitializeDB()
         -- Secure buttons must be constructed outside combat, including load-on-demand situations.
         if not InCombatLockdown() then P:CreateUI(); P:Refresh() else P.pending=true end

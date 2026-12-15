@@ -11,6 +11,6 @@ try {
     $pocketVersion = [regex]::Match($pocketManifest,'(?m)^## Version: ([\w.\-]+)').Groups[1].Value
     if (-not $pocketVersion) { throw 'Addon version is missing.' }
     $archivePath = Join-Path $projectRoot ("dist\BagBuffs-"+$pocketVersion+'.zip')
-    Compress-Archive -LiteralPath (Join-Path $projectRoot 'BagBuffs'),(Join-Path $projectRoot 'PocketBuffs'),(Join-Path $projectRoot 'SatchelSense') -DestinationPath $archivePath -Force
+    Compress-Archive -LiteralPath (Join-Path $projectRoot 'BagBuffs') -DestinationPath $archivePath -Force
     Write-Output "Built $archivePath"
 } finally { Pop-Location }

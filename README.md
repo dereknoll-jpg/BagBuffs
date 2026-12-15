@@ -6,7 +6,7 @@
 
 A standalone WoW Forever addon that gathers self-use consumables and item enhancements into a compact, clickable grid.
 
-Previously released as SatchelSense, and originally PocketBuffs. Existing character settings and item keys import automatically, and older native grid-slot bindings continue to work. [GitHub project](https://github.com/dereknoll-jpg/BagBuffs).
+One standalone addon, with per-character BagBuffs settings and item keys. [GitHub project](https://github.com/dereknoll-jpg/BagBuffs).
 
 ## Features
 
@@ -21,8 +21,8 @@ Previously released as SatchelSense, and originally PocketBuffs. Existing charac
 - Unlock to drag directly between grid slots, with or without settings open. Shift-right-click the pouch to toggle the lock, then drag the unlocked pouch to move the grid.
 - Optional Bag Trim uses 64 fitted leather skins with an attached pouch-menu tab; Minimal remains the default.
 - Right-click an item for Favorite, Bind Key, Hide or Settings. Keys can be bound without opening the editor.
-- Empty buttons disappear completely. The grid has no background and does not intercept clicks in its empty areas.
-- Dark charcoal settings, warm gold details, rounded icon masks and quiet numerals matching Paladin TankKit.
+- Empty buttons disappear completely. In Minimal, the grid has no background and does not intercept clicks in its empty areas.
+- Compact, movable leather settings with inline grid values and a Hidden only filter for restoring items.
 - Original pouch artwork in the addon list, settings header and optional tiny grid launcher.
 - Per-character layout, position, filters, favorites, exclusions and explicit includes.
 - Paging for more items than the chosen layout can fit. Every detected, enabled item remains accessible outside combat.
@@ -30,9 +30,9 @@ Previously released as SatchelSense, and originally PocketBuffs. Existing charac
 
 ## Install
 
-Extract **all three folders** from `dist/BagBuffs-1.0.0-rc.7.zip` into `World of Warcraft/_forever_/Interface/AddOns`: `BagBuffs` plus the bundled `SatchelSense` and `PocketBuffs` Settings Import components. Replace the older addon files, keep all three enabled, and restart WoW so it discovers the new folder. The manifest targets interface **16001**.
+Extract the single **BagBuffs** folder from `dist/BagBuffs-1.0.0-rc.8.zip` into `World of Warcraft/_forever_/Interface/AddOns`. No companion addons or external dependencies are required. The manifest targets interface **16001**.
 
-The two import components retain old folder identities solely so WoW loads existing character saves. They have no HUD or item actions. BagBuffs first copies a SatchelSense profile, otherwise a PocketBuffs profile, only if no BagBuffs save exists. Old saves and game keybinding profiles remain intact. `/bagbuffs`, `/bb` and `/bagbuff` open settings; all old commands remain aliases. See [the upgrade guide](release/UPGRADING.md).
+Existing BagBuffs settings, slots, filters and item keys continue using the same character save. The earlier import components are retired; remove only the old BagBuffs import folders named SatchelSense and PocketBuffs if they remain, then restart WoW. Files under WTF do not need to be changed. See [the upgrade guide](release/UPGRADING.md).
 
 Open settings with **`/bagbuffs`**, click the small pouch, or choose Settings from an item’s right-click menu. Left-click an icon to use that item on yourself. For enhancements, click the icon and then select your weapon or other compatible item through the game's normal targeting cursor. Native restrictions and overwrite confirmations still apply.
 
@@ -63,11 +63,11 @@ Middle-click a grid item to hide it immediately, whether the grid is locked or u
 
 ## Appearance
 
-Under Layout → Appearance choose Minimal (default) or Bag Trim. The optional leather frame follows the occupied page area and keeps its center transparent. Every supported grid shape has a fitted, non-repeating skin; icon size and spacing remain adjustable. In Bag Trim, the pouch menu sits on an attached bottom tab. Restart WoW once after updating for the new texture files.
+Choose Minimal or Saddle Stitch under Layout → Appearance. Saddle Stitch fits the occupied area with a rolled leather lip, brass rivets, a lined interior and an attached pouch menu. Minimal is the default.
 
 ## Arrange items and bind keys
 
-Open `/bagbuffs` → **Items & Keys**. Rows follow the grid's reading order, across all grid pages; hidden/filtered items follow at the bottom. Drag an item icon onto another row, or use `<` / `>` beside an item to move it earlier/later. The arrows also move items across editor-page boundaries. Editor drags cannot consume an item. Choose **Auto** (default) or **Manual**. **By type** and **A - Z** sort now and choose the ongoing sort style in Auto; in Manual they perform a one-time sort. **Compact only** closes gaps while keeping the current item order. Favorites sort first in the automatic modes; explicit manual order takes precedence over favorites. Identical item IDs remain a single entry.
+Open `/bagbuffs` → **Items & Keys**. Rows follow the grid's reading order, across all grid pages; hidden/filtered items follow at the bottom. Drag an item icon onto another row, or use `<` / `>` beside an item to move it earlier/later. The arrows also move items across editor-page boundaries. Editor drags cannot consume an item. Choose **Auto** (default) or **Manual**. **By type** and **A - Z** sort now and choose the ongoing sort style in Auto; in Manual they perform a one-time sort. **Close gaps** in settings closes gaps while keeping the current item order. Favorites sort first in the automatic modes; explicit manual order takes precedence over favorites. Identical item IDs remain a single entry.
 
 Unlock the grid to drag directly between slots, with or without settings open. An empty slot accepts the dragged item; dropping onto an occupied slot swaps the two items. Faint empty-slot outlines appear only while unlocked and disappear when locked. Dropping outside the grid cancels. Mouse-up events, a global release event and physical-button polling all finalize the drag so a missed drag-stop callback cannot leave its image stuck to the cursor. Drop targeting accounts for the grid's scale.
 

@@ -14,7 +14,7 @@ Main: Bags & Inventory
 Additional: Buffs & Debuffs; Action Bars
 
 FILE TO UPLOAD
-addon/BagBuffs-1.0.0-rc.7.zip
+addon/BagBuffs-1.0.0-rc.8.zip
 The existing GitHub tag/webhook handles release packaging. Do not upload a duplicate.
 Do not upload the entire CurseForge kit as the addon.
 
@@ -26,6 +26,7 @@ images/02-banner.png
 images/03-features.png
 Both are promotional illustrations, not gameplay screenshots, and are labeled.
 images/04-icon-1024.jpg is a larger optional branding image.
+images/05-saddle-stitch.png previews six fitted Saddle Stitch layouts.
 
 DESCRIPTION
 Use text/DESCRIPTION.md in Markdown mode, or DESCRIPTION.txt for plain text.
@@ -41,9 +42,9 @@ Source: https://github.com/dereknoll-jpg/BagBuffs
 Issues: https://github.com/dereknoll-jpg/BagBuffs/issues
 
 UPGRADE COMPATIBILITY
-The addon ZIP contains BagBuffs plus bundled Settings Import components under
-the legacy SatchelSense and PocketBuffs folder names. Keep all three enabled;
-no external addon download is needed. UPGRADING.md explains the automatic per-character migration.
+The addon ZIP contains only BagBuffs, with no import addons or external dependencies.
+Existing BagBuffs saves and keys are preserved. UPGRADING.md explains removal of
+retired import entries when updating an older installation.
 
 CHECKED GUIDANCE (November 22, 2026)
 https://support.curseforge.com/support/solutions/articles/9000199552-project-submission-guide-and-tips

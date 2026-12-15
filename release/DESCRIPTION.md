@@ -1,105 +1,25 @@
-# BagBuffs — Auto Consumable Bar
+# BagBuffs — Automatic Consumable Bar for WoW Forever
 
-**Pick it up. See it. Use it.**
+Loot a Scroll of Agility and it appears on your bar. Pick up another copy and the count goes up. **BagBuffs automatically finds supported consumables in your bags and gives each one a clickable icon.** A brief gold highlight helps you spot a new find before you forget you picked it up.
 
-**BagBuffs automatically discovers supported scrolls, potions, buff food, weapon enhancements and other useful consumables in your bags, then adds them to a compact, clickable grid.**
+## What shows up
 
-Loot a new scroll? Buy another potion? Pick up some buff food? **It appears automatically—without opening your bags or manually adding another button.**
+BagBuffs tracks health and mana potions, healthstones, mana gems, stat scrolls, buff food, elixirs, flasks, bandages, weapon oils, sharpening stones, weightstones, and other recognized self-buffs and item enhancements. Plain food and drink are optional. To add an item the scanner misses, use `/bagbuffs include ITEMID`.
 
-Built for **World of Warcraft: Forever**, BagBuffs helps you notice and use the supplies you already carry.
+Click a consumable to use it. For an oil or stone, click its icon and then choose the weapon to enhance. On-icon countdowns show shared potion cooldowns and the time left on **Recently Bandaged** when the game provides it. During combat, existing buttons stay in place. Newly acquired items join the grid after combat ends.
 
-## New supplies appear automatically
+## A bar that fits your UI
 
-BagBuffs scans your carried bags when you log in and keeps watching as their contents change.
+Start with a 3×3 grid, try a 1×8 column or an 8×1 row, or choose any layout up to 8×8. **Minimal** is the default, with transparent empty slots. For a leatherworker’s touch, choose **Layout → Appearance → Saddle Stitch**. Its stitched rim, brass corners, and patterned lining fit the occupied portion of each page, with the pouch menu on a small tab below.
 
-- Automatically adds newly acquired supported items from your enabled categories.
-- Combines identical stacks into one icon with a total count.
-- Updates as supplies are used, moved or removed.
-- Briefly highlights newly discovered items so they are easier to notice.
-- Sorts items and closes empty gaps automatically by default.
+**Auto** sorts by type or name, puts favorites first, and fills gaps before opening another page. For a fixed arrangement, unlock the grid and drag items into place. **Manual** remembers their slots and adds new discoveries after your saved layout.
 
-**You do not have to build or maintain the item bar yourself.** Choose what you want to see, and BagBuffs keeps up with what you pick up. Items acquired during combat join the grid after combat ends, keeping existing buttons stable throughout the fight.
+## Quick controls
 
-## Useful items, within reach
+- **Left-click the pouch** to open the compact, movable settings window. Right-click it for the quick menu.
+- **Shift-right-click the pouch** to unlock or lock the grid. Drag the unlocked pouch to move the whole bar.
+- **Ctrl-left-click the pouch** to sort by type and close gaps.
+- **Right-click an item** to favorite it, bind a key, or hide it. Item keys follow their items through sorting and page changes.
+- **Middle-click an item** to hide it. To bring it back, open **Items & Keys → Hidden only → Restore**. If the row says **Category**, open it and enable that category under Layout.
 
-Automatic discovery covers recognized supplies such as:
-
-- Health and mana potions, healthstones and mana gems.
-- Stat scrolls, elixirs and flasks.
-- Food and drink that provide buffs.
-- Weapon oils, sharpening stones, weightstones and recognized poisons.
-- Bandages and other supported self-use consumables and item enhancements.
-
-Plain food and water are optional and disabled by default. Choose categories, mark favorites, hide individual items, or manually include an unusual item that detection misses.
-
-Click an item to use it on yourself. For oils, stones and similar enhancements, click the icon and select the compatible weapon or item through the game’s normal targeting cursor.
-
-## Minimal, or a little more BagBuffs
-
-**Minimal is the default:** clean icons, transparent empty slots and no grid background.
-
-Want a more distinctive look? Enable **Bag Trim** under **Layout → Appearance** for soft leather edging, muted stitching and an attached pouch-menu tab. Its center stays transparent, and the decoration does not intercept clicks.
-
-Bag Trim includes **64 fitted grid shapes**, covering squares, vertical strips, horizontal strips and custom layouts up to 8×8. Each complete edge is drawn once, avoiding repeated folds or waves. It follows the occupied area of each page and hides when no items are displayed.
-
-Start with a **3×3 square**, choose **1×8 vertical** or **8×1 horizontal**, or set your own dimensions. Adjust icon size, spacing, scale and position. The settings window is movable too.
-
-## Automatically organized, or arranged your way
-
-**Auto sorting is on by default.** Supplies sort by type or name, with favorites first, and gaps close as items are used up or hidden.
-
-Prefer fixed positions? Choose **Manual** to preserve exact slots through bag changes and reloads. New discoveries are added after the saved layout. Switching to Auto retains your manual layout so you can restore it later.
-
-Unlock the grid to drag items directly into place, with or without settings open. Drop onto another item to swap positions. Dragging or using move arrows automatically selects Manual mode.
-
-**Compact Only** closes gaps without changing the current item order.
-
-## Quick item controls
-
-**Right-click a grid item** for **Favorite, Bind Key, Hide and Settings**. The menu works with the grid locked or unlocked, outside combat.
-
-**Middle-click an item to hide it immediately.** To bring it back, open **Items & Keys**, find it near the bottom of the list, and click **Restore**. Hiding an icon keeps its item keybinding assigned.
-
-Pouch-menu shortcuts:
-
-- **Left-click:** settings.
-- **Right-click:** quick menu.
-- **Ctrl-left-click:** sort by type and close gaps.
-- **Shift-right-click:** lock or unlock the grid.
-- **Drag while unlocked:** move the whole grid.
-
-Use the mouse wheel over the grid to change pages outside combat.
-
-## Bind an item, keep the key
-
-Choose **Bind Key** from an item’s right-click menu, or bind it under **Items & Keys**. Press a key or modifier combination; middle/side mouse buttons and mouse-wheel directions are supported too.
-
-Bindings follow the **item** through sorting, page changes and bag updates. Reusing an occupied key asks for confirmation. Escape cancels capture; Backspace or Delete clears the binding and restores the key’s underlying action.
-
-## Know when it is ready
-
-Centered numbers show the item’s reported cooldown, including shared potion cooldowns. Bandages also follow your actual **Recently Bandaged** expiry when that timing is available.
-
-If the debuff is identifiable but its expiration is hidden, the icon dims and displays **?** instead of inventing a timer.
-
-## Existing settings and keys carry over
-
-Updating BagBuffs preserves your layout, screen position, saved slots, sorting choice, filters, favorites, hidden items and keybindings. Existing characters stay in Minimal unless Bag Trim has already been selected.
-
-Upgrading from **SatchelSense** or the original **PocketBuffs**? Your settings and item keys import automatically. Older native grid-slot keys and slash commands remain supported.
-
-Install **all three folders** in the download—**BagBuffs, SatchelSense and PocketBuffs**—and keep both bundled **Settings Import** components enabled. They load old profiles without creating additional grids. Old saved data remains intact; no saved-variable files need to be edited or deleted.
-
-**Restart WoW after updating to load the new artwork.**
-
-## Getting started
-
-Open settings with **/bagbuffs**, **/bb** or **/bagbuff**. Previous **/satchel**, **/satchelsense**, **/ss**, **/pbuff** and **/pocketbuffs** commands still work.
-
-Built for **WoW Forever, interface 16001**. English name and tooltip detection is supported. Unusual items may need **/bagbuffs include ITEMID**.
-
-Item actions and positions remain fixed during combat. New discoveries, sorting, paging and key changes wait until combat ends.
-
-Every use requires your click or key press. The game enforces normal item-use restrictions; BagBuffs does not automatically consume supplies.
-
-*Gallery illustrations and optional leather artwork were created with AI assistance. Promotional illustrations are not in-game screenshots.*
+Open settings any time with `/bagbuffs` or `/bb`. Install the single **BagBuffs** folder. Updating an existing BagBuffs profile preserves your layout, filters, favorites, hidden items, and keybindings.

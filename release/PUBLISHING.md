@@ -10,7 +10,7 @@ Use the established version format 1.0.0-rc.N, not 1.0.N or padded variants.
 
 For every release:
 
-1. Update Version in all three addon TOCs, P.version in Core.lua, current release notes,
+1. Update Version in the BagBuffs TOC, P.version in Core.lua, current release notes,
    the cumulative changelog and current upload-kit paths.
 2. Run scripts/Package-Release.ps1 and review the resulting ZIP.
 3. Commit and push main. Create an annotated version tag (for example 1.0.0-rc.6)
@@ -25,9 +25,7 @@ For every release:
    If packaging fails, inspect the error before retrying. Do not move an existing
    public version tag to another commit.
 
-.pkgmeta stages all three required addon folders at the archive root, excludes development
-files, and tells CurseForge to use the current written release notes instead of a
-raw commit log. The SatchelSense and PocketBuffs folders are the required legacy settings loaders.
+.pkgmeta packages only the standalone BagBuffs folder, excludes development files, and uses the current written release notes instead of a raw commit log. No import-addon folders or required dependencies remain.
 
 Do not put webhook URLs or API tokens in files, notes, or console output.
 

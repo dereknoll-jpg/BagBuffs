@@ -1,21 +1,18 @@
-# Upgrading to BagBuffs
+# Updating BagBuffs
 
-BagBuffs is the new name for SatchelSense (originally PocketBuffs). Install the complete download over the previous addon, replace its files, and restart WoW so it discovers the new BagBuffs folder.
+Version 1.0.0-rc.8 is a standalone addon. Install only the BagBuffs folder from the addon ZIP into World of Warcraft/_forever_/Interface/AddOns. There are no required companion addons.
 
-Install all three folders from the addon ZIP:
+Existing BagBuffs character saves use the same BagBuffsDB variable. Layouts, scale, screen position, manual slots, sorting choice, category filters, favorites, hidden/included items, highlights, appearance and item keys remain intact.
 
-- **BagBuffs** is the addon and its single grid.
-- **SatchelSense** is displayed as **BagBuffs - SatchelSense Settings Import**. It loads your previous SatchelSense character profile.
-- **PocketBuffs** is displayed as **BagBuffs - Settings Import**. It supports profiles from the original name.
+## Remove the retired import entries
 
-Keep all three enabled. The two import components have no grids or item actions. They replace the previous full addon folders, so only one interface runs. No files under WTF need to be edited, moved or deleted.
+Earlier BagBuffs downloads included two import components. If they remain from the old package, remove only those BagBuffs components from Interface/AddOns:
 
-On first use per character, BagBuffs copies the SatchelSense profile if present, otherwise the original PocketBuffs profile. An existing BagBuffs profile always takes precedence. Old profiles remain intact and are never rewritten by the import.
+- Folder SatchelSense: displayed as BagBuffs - SatchelSense Settings Import.
+- Folder PocketBuffs: displayed as BagBuffs - Settings Import.
 
-Your layout, scale, screen position, exact manual slots, sorting choice, category filters, favorites, hidden/included items, highlight preferences and item keybindings carry over. A current Manual profile stays Manual; the rename does not force Auto sorting on again.
+Restart WoW after removing them so the addon list refreshes. Only BagBuffs needs to be enabled. Do not edit, move or delete files under WTF. The local installer backs up recognized old import folders instead of deleting them, and leaves unrelated addons alone.
 
-Native grid-slot keys from both previous names retain their original targets through secure aliases. Item keys continue targeting the same item IDs. Normal account and character keybinding profiles are not rewritten.
+Automatic profile import from SatchelSense/PocketBuffs has been retired. Characters that have never used BagBuffs start with its defaults. Existing BagBuffs profiles are not reset, and small internal aliases preserve older native slot-key targets without creating extra addon entries.
 
-Use **/bagbuffs**, **/bb** or **/bagbuff** for settings. **/satchel**, **/satchelsense**, **/ss**, **/pbuff** and **/pocketbuffs** remain supported.
-
-Offline checks cover both upgrade paths, priority, deep-copy safety, exact slots, key targets and repeated reloads. Saved-variable loading and native input should still be checked in the real client after restarting.
+Use /bagbuffs, /bb or /bagbuff for settings. Previous slash aliases remain available.

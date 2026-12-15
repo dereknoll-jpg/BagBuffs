@@ -23,7 +23,7 @@ SECRET=setmetatable({},{__tostring=function() error("secret conversion") end,__l
 function issecretvalue(v) return rawequal(v,SECRET) end
 DEFAULT_CHAT_FRAME={AddMessage=function() end}
 local methods={}
-for _,name in ipairs({"SetHeight","SetWidth","SetClampedToScreen","SetMovable","SetFrameStrata","EnableMouse","RegisterForDrag","SetFrameLevel","SetAllPoints","SetVertexColor","SetTexCoord","SetHorizTile","SetVertTile","AddMaskTexture","SetDrawEdge","SetHideCountdownNumbers","SetShadowColor","SetShadowOffset","RegisterForClicks","EnableMouseWheel","EnableKeyboard","SetPropagateKeyboardInput","SetFont","SetTextColor","SetBackdrop","SetBackdropColor","SetBackdropBorderColor","SetJustifyH","StartMoving","StopMovingOrSizing","SetOwner","SetBagItem","AddLine"}) do methods[name]=function() end end
+for _,name in ipairs({"SetWordWrap","SetHitRectInsets","SetHeight","SetWidth","SetClampedToScreen","SetMovable","SetFrameStrata","EnableMouse","RegisterForDrag","SetFrameLevel","SetAllPoints","SetVertexColor","SetTexCoord","SetHorizTile","SetVertTile","AddMaskTexture","SetDrawEdge","SetHideCountdownNumbers","SetShadowColor","SetShadowOffset","RegisterForClicks","EnableMouseWheel","EnableKeyboard","SetPropagateKeyboardInput","SetFont","SetTextColor","SetBackdrop","SetBackdropColor","SetBackdropBorderColor","SetJustifyH","StartMoving","StopMovingOrSizing","SetOwner","SetBagItem","AddLine"}) do methods[name]=function() end end
 local function protected(self)
     if not COMBAT then return end
     local f=self

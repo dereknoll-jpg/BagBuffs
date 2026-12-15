@@ -17,7 +17,8 @@ foreach ($mapping in @(
     @('BagBuffs-400.png','01-icon-400.png'),
     @('BagBuffs-banner-web.png','02-banner.png'),
     @('BagBuffs-features-web.png','03-features.png'),
-    @('BagBuffs-1024.jpg','04-icon-1024.jpg')
+    @('BagBuffs-1024.jpg','04-icon-1024.jpg'),
+    @('BagTrim-fitted-layouts.png','05-saddle-stitch.png')
 )) {
     Copy-Item -LiteralPath (Join-Path $projectRoot ('Branding\'+$mapping[0])) -Destination (Join-Path $kitRoot ('images\'+$mapping[1])) -Force
 }
@@ -46,7 +47,7 @@ try {
     foreach ($entry in $archive.Entries) {
         if (-not $entry.Name) { continue }
         $relative=$entry.FullName.Replace('\','/')
-        if (-not ($relative.StartsWith('BagBuffs/') -or $relative.StartsWith('PocketBuffs/') -or $relative.StartsWith('SatchelSense/'))) { throw ('Unexpected archive path: '+$relative) }
+        if (-not $relative.StartsWith('BagBuffs/')) { throw ('Unexpected archive path: '+$relative) }
         $source=Join-Path $projectRoot $relative
         if (-not (Test-Path -LiteralPath $source -PathType Leaf)) { throw ('Unexpected archive file: '+$relative) }
         $stream=$entry.Open(); $sha=[Security.Cryptography.SHA256]::Create()
@@ -55,7 +56,7 @@ try {
         $verified++
     }
 } finally { $archive.Dispose() }
-$expectedCount=@(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'BagBuffs'),(Join-Path $projectRoot 'PocketBuffs'),(Join-Path $projectRoot 'SatchelSense') -Recurse -File).Count
+$expectedCount=@(Get-ChildItem -LiteralPath (Join-Path $projectRoot 'BagBuffs') -Recurse -File).Count
 if ($verified -ne $expectedCount) { throw 'Archive source-file count mismatch.' }
 Add-Type -AssemblyName System.Drawing
 $avatar=[Drawing.Image]::FromFile((Join-Path $kitRoot 'images\01-icon-400.png'))
@@ -78,8 +79,8 @@ PASS restricted values and guarded combat mutations.
 PASS grid dragging, canceled drops, native visibility-driver contract and icon lock toggle.
 PASS missed drag-stop recovery, scaled empty-slot drops, exact swaps, persistent manual slots and append-only manual discovery.
 PASS automatic gap removal, manual layout recovery, compaction, pouch shortcuts, new-item highlights and combat/drag deferral.
-PASS SatchelSense and PocketBuffs profile import, preserved item keys, both native slot aliases, priority and idempotent profile migration.
-PASS Minimal default, 64 fitted non-repeating skins, partial-page geometry, item menus and direct binding.
+PASS standalone startup, existing BagBuffs profile preservation and internal native slot-key aliases.
+PASS Minimal default, 64 fitted Saddle Stitch skins, partial-page geometry, compact settings, hidden-item restoration, category filters and direct binding.
 PASS $verified addon archive files verified by SHA-256 against the source.
 PASS original 400x400 PNG project avatar and static gallery files below 2 MB each.
 PASS summary length and no GIFs in the release kit.

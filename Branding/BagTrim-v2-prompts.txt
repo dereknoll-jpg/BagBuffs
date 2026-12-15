@@ -13,3 +13,6 @@ Game assets: BagBuffs/Media/BagLeather*.tga (eight fixed-corner/repeating-edge p
 
 Published fitted-skin revision:
 The original repeating edge exports were replaced before release. Active assets are BagBuffs/Media/BagSkin1x1.tga through BagSkin8x8.tga plus BagLeatherTab.tga. Export-Trim.ps1 prepares one complete fitted skin per grid shape; the game samples each full edge once with no repetition. Original generated master art is unchanged.
+
+December 15, 2026 — Saddle Stitch
+The current master is BagTrim-SaddleStitch-4x2.png. It depicts a cognac rolled lip and saddle stitching around an umber, leaf-tooled lining with brass corner rivets. Export-Trim.ps1 and Fit-Saddle.cjs fit the approved artwork to each occupied layout and the settings panel. The earlier trim notes above describe the previous artwork.

@@ -1,5 +1,5 @@
 local _, P = ...
-P.name, P.version = "BagBuffs", "1.0.0-rc.7"
+P.name, P.version = "BagBuffs", "1.0.0-rc.8"
 P.media = "Interface\\AddOns\\BagBuffs\\Media\\"
 P.categories = {"health", "mana", "potion", "scroll", "food", "weapon", "elixir", "flask", "bandage", "utility", "refreshment"}
 P.categoryNames = {health="Health", mana="Mana", potion="Utility potions", scroll="Scrolls", food="Buff food",
@@ -30,10 +30,7 @@ local function copy(t)
 end
 
 function P:InitializeDB()
-    local source=type(SatchelSenseDB)=="table" and SatchelSenseDB or PocketBuffsDB
-    local imported=type(BagBuffsDB)~="table" and type(source)=="table"
-    local db=type(BagBuffsDB)=="table" and BagBuffsDB or (imported and copy(source) or {})
-    if imported then db.migratedFrom=source==SatchelSenseDB and "SatchelSense" or "PocketBuffs" end
+    local db=type(BagBuffsDB)=="table" and BagBuffsDB or {}
     -- The new default applies once to older profiles. Retain their exact manual
     -- layout so choosing Manual can restore it instead of destroying it.
     if type(db.autoSort)~="boolean" and db.sortMode=="manual" and type(db.slots)=="table" and #db.slots>0 then db.order=copy(db.slots) end

@@ -34,7 +34,7 @@ function P:TogglePouchMenu()
     if self.itemMenu then self.itemMenu:Hide() end
     if not self.pouchMenu then
         local menu=CreateFrame("Frame","BagBuffsPouchMenu",UIParent,"BackdropTemplate"); self.pouchMenu=menu
-        menu:SetSize(248,244); menu:SetFrameStrata("DIALOG"); menu:SetClampedToScreen(true); menu:EnableMouse(true); self:Backdrop(menu)
+        menu:SetSize(248,244); menu:SetFrameStrata("DIALOG"); menu:SetClampedToScreen(true); menu:EnableMouse(true); self:LeatherPanel(menu,"BagSkin6x6")
         table.insert(UISpecialFrames,"BagBuffsPouchMenu")
         self:Label(menu,"BAGBUFFS",13,.94,.78,.47):SetPoint("TOPLEFT",12,-12)
         local function command(title,row,callback)

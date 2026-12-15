@@ -1,3 +1,14 @@
+# Saddle Stitch and compact settings
+
+Derek approved the fitted artwork and smaller settings window in game on December 15, 2026. Automated checks cover all grid shapes and both ways to restore visibility in the Hidden only view.
+
+# Standalone install in 1.0.0-rc.8
+
+- Install only BagBuffs. Remove the two old BagBuffs import components if present, restart, and confirm one addon entry.
+- Check the current character’s layout, appearance, filters, saved slots and item keys. A character without a BagBuffs save starts with defaults.
+
+Historical checks for earlier releases follow; their import steps describe retired behavior.
+
 # 1.0.0-rc.7 — Bag Trim and item menus
 
 Derek approved the fitted artwork after local testing on November 26, 2026. For additional client coverage, verify:

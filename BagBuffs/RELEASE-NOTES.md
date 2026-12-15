@@ -1,12 +1,8 @@
-## 1.0.0-rc.7 - Bag Trim & UI Polish
+## 1.0.0-rc.8 - Saddle Stitch and compact settings
 
-- Added optional **Bag Trim** with soft leather artwork, muted stitching and an attached pouch-menu tab.
-- Included fitted skins for all 64 supported grid shapes, including 3×3, 1×8, 8×1 and custom layouts. Each edge is drawn once, avoiding repeated waves.
-- **Minimal remains the default.** Enable Bag Trim under Layout → Appearance.
-- Added an item right-click menu with **Favorite, Bind Key, Hide and Settings**, available with the grid locked or unlocked, outside combat.
-- Bind keys directly from the item menu without opening settings. Middle-click still hides items immediately.
-- Polished the settings window with grouped appearance controls, clearer selected tabs/presets/modes and helpful tooltips.
-- Renamed “Keep” to **Favorite** to make its purpose clearer.
-- Preserved existing settings, saved positions, sorting choices, hidden items and keybindings.
+- Reworked the optional Bag Trim into **Saddle Stitch**, with a rolled leather lip, brass rivets, and a lined interior fitted to all 64 grid shapes. Existing Bag Trim users get the new artwork automatically. Minimal is still the default.
+- Made the movable settings window about **47% smaller by area**. Grid values now sit beside their controls, and the quick menus and keybinding prompt share the leather styling.
+- Added **Items & Keys → Hidden only**. Choose **Restore** for an individually hidden item, or **Category** to open Layout and re-enable its category.
+- Simplified installation to one **BagBuffs** folder. Existing BagBuffs settings, saved positions, favorites, hidden items, and keybindings carry over.
 
-Restart WoW once after updating to load the new artwork. All three bundled addon folders are still required.
+**Manual upgrades:** If your addon list still shows the old BagBuffs Settings Import entries, remove their `SatchelSense` and `PocketBuffs` folders from `Interface/AddOns` and restart WoW. Leave your saved variables under `WTF` in place. This version retires automatic profile import from the two earlier addon names.

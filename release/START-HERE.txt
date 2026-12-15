@@ -1,12 +1,12 @@
 BAGBUFFS - CURSEFORGE UPLOAD KIT
-Current build: 1.0.0-rc.7
+Current build: 1.0.0-rc.8
 
-1. The 1.0.0-rc.7 GitHub tag triggers the configured CurseForge packager.
-   Do not manually upload a duplicate. addon/BagBuffs-1.0.0-rc.7.zip is the
+1. The 1.0.0-rc.8 GitHub tag triggers the configured CurseForge packager.
+   Do not manually upload a duplicate. addon/BagBuffs-1.0.0-rc.8.zip is the
    verified fallback package if a manual recovery is actually needed.
 2. Use images/01-icon-400.png as the project avatar.
 3. Paste text/SUMMARY.txt and text/DESCRIPTION.md into the project fields.
-4. Add images/02-banner.png and images/03-features.png to the gallery.
+4. Add images/02-banner.png, images/03-features.png and images/05-saddle-stitch.png to the gallery.
    Captions and illustration disclosures are in text/IMAGE-CAPTIONS.txt.
 5. Follow text/PROJECT-SETUP.txt for compatibility, categories and license.
 
@@ -18,5 +18,5 @@ MANIFEST-SHA256.csv lists the package files and verification hashes.
 The package includes original static artwork and no GIFs.
 No game launch, gameplay capture, project publication or upload was performed.
 Existing character settings are retained.
-Install ALL THREE folders inside the addon ZIP and keep Settings Import enabled.
-text/UPGRADING.md explains the rename, automatic import and legacy key support.
+Install only the BagBuffs folder. Retired import entries can be removed; see UPGRADING.md.
+text/UPGRADING.md explains the standalone update and preserved current settings/keys.
